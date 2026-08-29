@@ -16,7 +16,7 @@ client = Groq(api_key=os.getenv("groq_api"))
 def classify_ticket(query: str):
     try:
         Response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": query},
